@@ -57,6 +57,11 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float announcementDuration = 1.4f;      // 告知（親決め・配り直し・手役）を見せる時間
     [SerializeField] private float dealerCardMoveDuration = 0.4f;    // 親決めの札を中央へ動かす時間
     [SerializeField] private Vector3 dealerCardOffset = new Vector3(0f, 2.1f, 0f); // 親決めの札を場の中心から上下にずらす量（告知の帯と重ならない位置）
+    [SerializeField] private float dealInterval = 0.05f;             // 配札で1枚ずつ飛ばす間隔
+
+    [Header("Juice")]
+    [SerializeField] private float hikariShakeDuration = 0.2f;       // 光札を取ったときのカメラの揺れ時間
+    [SerializeField] private float hikariShakeStrength = 0.12f;      // 光札を取ったときのカメラの揺れ幅
 
     [Header("Capture Animation")]
     [SerializeField] private Vector3 captureOverlapOffset = new Vector3(0.15f, -0.15f, -0.05f);
@@ -158,7 +163,7 @@ public class GameManager : MonoBehaviour
         {
             deckController.InitializeDeck();
             if (dealCount == 0) ApplyDebugDealOrder();
-            DealInitialCards();
+            await DealInitialCardsAsync(ct);
 
             await UniTask.Delay(TimeSpan.FromSeconds(dealSettleDelay), cancellationToken: ct);
 
@@ -326,18 +331,20 @@ public class GameManager : MonoBehaviour
         deckController.ForceDrawOrder(order);
     }
 
-    private void DealInitialCards()
+    private async UniTask DealInitialCardsAsync(CancellationToken ct)
     {
         SoundSystem.Play(Sfx.CardDeal);
 
-        // 1️⃣ まずはお互いの手札を初期枚数ずつ交互に配る
+        // 1️⃣ まずはお互いの手札を初期枚数ずつ交互に、山札から1枚ずつ飛ばして配る
         for (int i = 0; i < initialHandCount; i++)
         {
             Card playerCard = deckController.DrawCard();
             playerHandView.AddCard(playerCard, isFaceUp: true);
+            await UniTask.Delay(TimeSpan.FromSeconds(dealInterval), cancellationToken: ct);
 
             Card enemyCard = deckController.DrawCard();
             enemyHandView.AddCard(enemyCard, isFaceUp: false);
+            await UniTask.Delay(TimeSpan.FromSeconds(dealInterval), cancellationToken: ct);
         }
 
         // 2️⃣ 初期場札を配る
@@ -348,6 +355,7 @@ public class GameManager : MonoBehaviour
             {
                 fieldView.AddCard(fieldCard, isFaceUp: true);
             }
+            await UniTask.Delay(TimeSpan.FromSeconds(dealInterval), cancellationToken: ct);
         }
     }
 
@@ -487,7 +495,7 @@ public class GameManager : MonoBehaviour
             // 場へ移動する間、残りの手札や場札の下を通らないようにする
             hand.SetOnTop(true);
             if (fieldView != null) fieldView.AddCard(hand, true);
-            SoundSystem.Play(Sfx.CardPlay);
+            LandOnFieldAsync(hand).Forget();
 
             // 親が変わったので、安全に再整列
             playerHandView.Rearrange(hand);
@@ -621,7 +629,7 @@ public class GameManager : MonoBehaviour
         {
             Debug.Log($"【山札めくり不一致】一致する月がないため、場札に加えます。");
             if (fieldView != null) fieldView.AddCard(drawnCard, true);
-            SoundSystem.Play(Sfx.CardPlay);
+            LandOnFieldAsync(drawnCard).Forget();
         }
 
         if (fieldView != null)
@@ -720,6 +728,13 @@ public class GameManager : MonoBehaviour
 
             await UniTask.Delay(TimeSpan.FromSeconds(captureOverlapDuration + captureOverlapBuffer), cancellationToken: ct);
             SoundSystem.Play(Sfx.CardPlay);
+
+            // 🌟 札を打ちつけた衝撃。光札が絡むときは強めにして、カメラも揺らす
+            bool hasHikari = IsHikari(handCard) || fieldCards.Any(IsHikari);
+            float impact = hasHikari ? 1.8f : 1f;
+            handCard.PlayImpact(impact);
+            foreach (Card fc in fieldCards) fc.PlayImpact(impact * 0.6f);
+            if (hasHikari) ShakeCameraAsync(hikariShakeDuration, hikariShakeStrength).Forget();
         }
 
         CapturedAreaView targetCapturedView = isPlayer ? playerCapturedView : enemyCapturedView;
@@ -740,6 +755,56 @@ public class GameManager : MonoBehaviour
         if (shouldTriggerNextStep)
         {
             DrawFromDeckRoutineAsync(isPlayer).Forget();
+        }
+    }
+
+    private static bool IsHikari(Card card)
+    {
+        return card != null && card.Data != null && string.Equals(card.Data.type, "hikari", StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// 場へ飛ばした札が着地したときに、音と「パチッ」の弾みを出す
+    /// </summary>
+    private async UniTaskVoid LandOnFieldAsync(Card card)
+    {
+        float flight = fieldView != null ? fieldView.MoveDuration : 0f;
+        await UniTask.Delay(TimeSpan.FromSeconds(flight), cancellationToken: _roundToken);
+        if (card == null) return;
+
+        SoundSystem.Play(Sfx.CardPlay);
+        card.PlayImpact();
+    }
+
+    private bool _isShakingCamera;
+
+    /// <summary>
+    /// カメラを短く揺らす。終わったら（途中で止まっても）必ず元の位置に戻す
+    /// </summary>
+    private async UniTaskVoid ShakeCameraAsync(float duration, float strength)
+    {
+        Camera cam = Camera.main;
+        if (cam == null || _isShakingCamera) return;
+
+        _isShakingCamera = true;
+        Transform camTransform = cam.transform;
+        Vector3 origin = camTransform.localPosition;
+        try
+        {
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                float falloff = 1f - elapsed / duration;
+                Vector2 offset = UnityEngine.Random.insideUnitCircle * strength * falloff;
+                camTransform.localPosition = origin + new Vector3(offset.x, offset.y, 0f);
+                await UniTask.Yield(PlayerLoopTiming.Update, _destroyToken);
+                elapsed += Time.deltaTime;
+            }
+        }
+        finally
+        {
+            if (camTransform != null) camTransform.localPosition = origin;
+            _isShakingCamera = false;
         }
     }
 
@@ -969,7 +1034,7 @@ public class GameManager : MonoBehaviour
                 Card discard = npcChoice != null ? npcChoice : enemyHandView.transform.GetChild(0).GetComponent<Card>();
                 discard.SetOnTop(true);
                 if (fieldView != null) fieldView.AddCard(discard, true);
-                SoundSystem.Play(Sfx.CardPlay);
+                LandOnFieldAsync(discard).Forget();
 
                 enemyHandView.Rearrange(discard);
 

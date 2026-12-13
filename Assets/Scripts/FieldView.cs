@@ -14,6 +14,7 @@ public class FieldView : MonoBehaviour
 
     [Header("Animation Settings")]
     [SerializeField] private float moveDuration = 0.4f; // 🌟移動にかける時間を共通化
+    public float MoveDuration => moveDuration;          // 着地の演出のタイミング合わせに使う
 
     /// <summary>
     /// このビューが持つカードのうちデータを保持しているものを列挙する

@@ -7,6 +7,7 @@ public class HandView : MonoBehaviour
 {
     [Header("Layout Settings")]
     [SerializeField] private bool isEnemy = false;    // プレイヤー用ならfalse、NPC用ならtrueにする
+    public bool IsEnemy => isEnemy;
     [SerializeField] private float radius = 12.0f;     // 円の半径
     [SerializeField] private float angleStep = 5.0f;   // カード間の角度
     [SerializeField] private int initialHandCount = 8; // 初期配布時に想定する手札枚数（扇の中心を決めるため）
@@ -31,9 +32,11 @@ public class HandView : MonoBehaviour
         // 子要素にする前の「現在の枚数」が、このカードのインデックス（0番目〜）
         int currentCardIndex = this.transform.childCount;
 
+        // 🌟 山札など今いる場所から飛んでくるよう、親を変えても見た目の位置は保つ（スケールは今まで通りローカルのまま）
+        Vector3 fromWorldPos = card.transform.position;
         card.transform.SetParent(this.transform, worldPositionStays: false);
         card.SetFaceUp(isFaceUp);
-        card.transform.localPosition = Vector3.zero;
+        card.transform.localPosition = this.transform.InverseTransformPoint(fromWorldPos);
 
         // 初期配布のループ中（initialHandCount枚未満）ならinitialHandCount枚想定、ゲーム中のドローなら現在の枚数+1で計算
         int anticipatedTotal = (currentCardIndex < initialHandCount) ? initialHandCount : (currentCardIndex + 1);
