@@ -180,6 +180,7 @@ public class CutInPresenter : MonoBehaviour
             if (group == null) group = entry.gameObject.AddComponent<CanvasGroup>();
             group.alpha = 0f;
 
+            SoundSystem.Play(Sfx.YakuReveal);
             await FadeCanvasGroupAsync(group, 0f, 1f, yakuEntryFadeDuration, cancellationToken);
 
             if (i < yakuResults.Count - 1)

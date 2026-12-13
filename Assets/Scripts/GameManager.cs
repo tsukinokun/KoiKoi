@@ -220,6 +220,7 @@ public class GameManager : MonoBehaviour
                 await UniTask.WhenAll(
                     playerCard.MoveToPositionAsync(center - dealerCardOffset, dealerCardMoveDuration, ct),
                     enemyCard.MoveToPositionAsync(center + dealerCardOffset, dealerCardMoveDuration, ct));
+                SoundSystem.Play(Sfx.CardFlip);
                 await UniTask.WhenAll(
                     playerCard.FlipAsync(true, deckFlipDuration, ct),
                     enemyCard.FlipAsync(true, deckFlipDuration, ct));
@@ -279,6 +280,7 @@ public class GameManager : MonoBehaviour
     private async UniTask AnnounceAsync(string message, CancellationToken ct)
     {
         Debug.Log($"[告知] {message.Replace("\n", " ")}");
+        SoundSystem.Play(Sfx.Announce);
         if (announcementPresenter != null)
         {
             await announcementPresenter.ShowAsync(message, announcementDuration, ct);
@@ -326,6 +328,8 @@ public class GameManager : MonoBehaviour
 
     private void DealInitialCards()
     {
+        SoundSystem.Play(Sfx.CardDeal);
+
         // 1️⃣ まずはお互いの手札を初期枚数ずつ交互に配る
         for (int i = 0; i < initialHandCount; i++)
         {
@@ -387,6 +391,7 @@ public class GameManager : MonoBehaviour
 
             _currentSelectedCard = clickedCard;
             _currentSelectedCard.SetSelected(true);
+            SoundSystem.Play(Sfx.CardSelect);
 
             // 【親切設計】手札を1回クリックした時点で、どの場札が取れるかを光らせる
             HighlightMatchingFieldCards(clickedCard.Data.month);
@@ -482,6 +487,7 @@ public class GameManager : MonoBehaviour
             // 場へ移動する間、残りの手札や場札の下を通らないようにする
             hand.SetOnTop(true);
             if (fieldView != null) fieldView.AddCard(hand, true);
+            SoundSystem.Play(Sfx.CardPlay);
 
             // 親が変わったので、安全に再整列
             playerHandView.Rearrange(hand);
@@ -553,6 +559,7 @@ public class GameManager : MonoBehaviour
         drawnCard.SetOnTop(true);
 
         // 🌟 山札の場所でくるっとめくって表向きにする。まだ場には加えない（一致判定＆選択が確定するまで待機させる）
+        SoundSystem.Play(Sfx.CardFlip);
         await drawnCard.FlipAsync(true, deckFlipDuration, ct);
 
         Debug.Log($"山札からめくった札: {drawnCard.Data.month}月 ({drawnCard.Data.type})");
@@ -614,6 +621,7 @@ public class GameManager : MonoBehaviour
         {
             Debug.Log($"【山札めくり不一致】一致する月がないため、場札に加えます。");
             if (fieldView != null) fieldView.AddCard(drawnCard, true);
+            SoundSystem.Play(Sfx.CardPlay);
         }
 
         if (fieldView != null)
@@ -711,10 +719,12 @@ public class GameManager : MonoBehaviour
             handCard.MoveToLocalPositionAsync(overlapTargetPos, captureOverlapDuration, handCard.GetCancellationTokenOnDestroy()).Forget();
 
             await UniTask.Delay(TimeSpan.FromSeconds(captureOverlapDuration + captureOverlapBuffer), cancellationToken: ct);
+            SoundSystem.Play(Sfx.CardPlay);
         }
 
         CapturedAreaView targetCapturedView = isPlayer ? playerCapturedView : enemyCapturedView;
 
+        SoundSystem.Play(Sfx.CardCapture);
         MoveToCapturedArea(handCard, isPlayer);
         if (fieldCards != null)
         {
@@ -773,6 +783,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private async UniTaskVoid PlayYakuAnimationAndProceedAsync(bool isPlayer, List<YakuResult> activeYakus, int currentTotalPoints, System.Action onComplete)
     {
+        SoundSystem.Play(Sfx.CutIn);
         if (cutInPresenter != null)
         {
             await cutInPresenter.PlayVictoryAsync(isPlayer, activeYakus, _destroyToken);
@@ -888,6 +899,8 @@ public class GameManager : MonoBehaviour
     {
         _currentState = TurnState.CheckingMatch;
 
+        SoundSystem.Play(isDraw ? Sfx.RoundDraw : isPlayerWinner ? Sfx.RoundWin : Sfx.RoundLose);
+
         if (isDraw)
         {
             Debug.Log("🤝【局終了】山札・手札が尽きたため引き分けです。");
@@ -956,6 +969,7 @@ public class GameManager : MonoBehaviour
                 Card discard = npcChoice != null ? npcChoice : enemyHandView.transform.GetChild(0).GetComponent<Card>();
                 discard.SetOnTop(true);
                 if (fieldView != null) fieldView.AddCard(discard, true);
+                SoundSystem.Play(Sfx.CardPlay);
 
                 enemyHandView.Rearrange(discard);
 
