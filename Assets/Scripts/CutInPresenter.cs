@@ -38,6 +38,12 @@ public class CutInPresenter : MonoBehaviour
     [SerializeField] private Sprite playerIconSprite;   // ZundaIcon
     [SerializeField] private Sprite enemyIconSprite;    // TsumugiIcon
 
+    [Header("Victory Character（上がったキャラを大きく出す演出）")]
+    [SerializeField] private string playerWinLine = "やったのだ！";
+    [SerializeField] private string enemyWinLine = "あーしの勝ち！";
+
+    private VictoryCharacterView _victoryView;
+
     [Header("Yaku Reveal (Loop中に1つずつフェード表示)")]
     [SerializeField] private RectTransform yakuListContainer;
     [SerializeField] private Text yakuEntryTemplate; // yakuListContainerの子として配置し、非アクティブにしておく
@@ -144,17 +150,49 @@ public class CutInPresenter : MonoBehaviour
 
     private void ShowCharacterIcon(bool isPlayer)
     {
-        if (characterIconImage == null) return;
-
         Sprite sprite = isPlayer ? playerIconSprite : enemyIconSprite;
-        characterIconImage.sprite = sprite;
-        characterIconImage.gameObject.SetActive(sprite != null);
+        if (sprite == null) return;
+
+        // 小さいアイコンの代わりに、顔を大きく出して大げさに喜ばせる
+        if (characterIconImage != null) characterIconImage.gameObject.SetActive(false);
+
+        VictoryCharacterView view = GetVictoryView();
+        if (view != null)
+        {
+            view.Play(sprite, isPlayer ? playerWinLine : enemyWinLine);
+        }
+        else if (characterIconImage != null)
+        {
+            characterIconImage.sprite = sprite;
+            characterIconImage.gameObject.SetActive(true);
+        }
     }
 
     private void HideCharacterIcon()
     {
-        if (characterIconImage == null) return;
-        characterIconImage.gameObject.SetActive(false);
+        if (_victoryView != null) _victoryView.Hide();
+        if (characterIconImage != null) characterIconImage.gameObject.SetActive(false);
+    }
+
+    private VictoryCharacterView GetVictoryView()
+    {
+        if (_victoryView != null) return _victoryView;
+
+        // 今のアイコンと同じキャンバスの中に作る
+        RectTransform parent = characterIconImage != null
+            ? characterIconImage.transform.parent as RectTransform
+            : transform as RectTransform;
+        if (parent == null) return null;
+
+        Font font = yakuEntryTemplate != null ? yakuEntryTemplate.font : null;
+        _victoryView = VictoryCharacterView.Create(parent, font);
+
+        // 重なり順は今のアイコンと同じ位置にする（役名のリストより奥）
+        if (characterIconImage != null && characterIconImage.transform.parent == parent)
+        {
+            _victoryView.transform.SetSiblingIndex(characterIconImage.transform.GetSiblingIndex());
+        }
+        return _victoryView;
     }
 
     private async UniTask RevealYakuListAsync(List<YakuResult> yakuResults, CancellationToken cancellationToken)

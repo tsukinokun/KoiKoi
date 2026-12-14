@@ -11,8 +11,12 @@ public class TitleController : MonoBehaviour
 
     [Header("Difficulty Buttons (弱い / 普通 / 強い の順)")]
     [SerializeField] private Button[] difficultyButtons;
-    [SerializeField] private Color selectedColor = new Color(1f, 0.55f, 0.2f);
-    [SerializeField] private Color unselectedColor = new Color(1f, 1f, 1f, 0.85f);
+    // 朱のボタン画像に掛ける色：選択中はそのままの朱、未選択はくすませる
+    public static readonly Color DefaultSelectedColor = Color.white;
+    public static readonly Color DefaultUnselectedColor = new Color(0.55f, 0.5f, 0.5f, 1f);
+
+    [SerializeField] private Color selectedColor = DefaultSelectedColor;
+    [SerializeField] private Color unselectedColor = DefaultUnselectedColor;
 
     private void Start()
     {
