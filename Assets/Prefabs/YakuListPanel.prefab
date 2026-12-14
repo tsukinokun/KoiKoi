@@ -311,6 +311,7 @@ GameObject:
   - component: {fileID: 7098270595365647233}
   - component: {fileID: 4351557618984771312}
   - component: {fileID: 2391633569392604947}
+  - component: {fileID: 5105429255184170883}
   m_Layer: 5
   m_Name: Points
   m_TagString: Untagged
@@ -379,6 +380,21 @@ MonoBehaviour:
     m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: "0\u6587"
+--- !u!114 &5105429255184170883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2396524038419726541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.16862746, g: 0.12941177, b: 0.09411765, a: 0.9}
+  m_EffectDistance: {x: 1.6666666, y: -1.6666666}
+  m_UseGraphicAlpha: 1
 --- !u!1 &2540589815247302549
 GameObject:
   m_ObjectHideFlags: 0
@@ -684,7 +700,7 @@ GameObject:
   - component: {fileID: 1738220650716410737}
   - component: {fileID: 6732333290397451792}
   - component: {fileID: 2946134514716955501}
-  - component: {fileID: 7566867075388629875}
+  - component: {fileID: 1920380917766374633}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -743,17 +759,17 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: a5cc31e65931c2b41b8c74032adcb1b1, type: 3}
     m_FontSize: 40
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
+    m_BestFit: 1
+    m_MinSize: 18
     m_MaxSize: 40
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "\u9589\u3058\u308B"
---- !u!114 &7566867075388629875
+--- !u!114 &1920380917766374633
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -762,11 +778,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 4768916915324157277}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
   m_EffectColor: {r: 0.16862746, g: 0.12941177, b: 0.09411765, a: 0.9}
-  m_EffectDistance: {x: 1.5, y: -1.5}
+  m_EffectDistance: {x: 1.6666666, y: -1.6666666}
   m_UseGraphicAlpha: 1
 --- !u!1 &5215992592520691239
 GameObject:
@@ -1530,14 +1546,14 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: a5cc31e65931c2b41b8c74032adcb1b1, type: 3}
     m_FontSize: 56
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
+    m_BestFit: 1
+    m_MinSize: 25
     m_MaxSize: 56
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "\u5F79\u4E00\u89A7"
 --- !u!1 &8221373852568801508

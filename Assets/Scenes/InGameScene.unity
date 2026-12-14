@@ -978,8 +978,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 0.16862746, g: 0.12941177, b: 0.09411765, a: 0.9}
-  m_EffectDistance: {x: 2, y: -2}
+  m_EffectColor: {r: 0.95686275, g: 0.92156863, b: 0.8392157, a: 0.85}
+  m_EffectDistance: {x: 1.5, y: -1.5}
   m_UseGraphicAlpha: 1
 --- !u!222 &614074566
 CanvasRenderer:
@@ -1002,7 +1002,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.8509804, g: 0.7058824, b: 0.3529412, a: 1}
+  m_Color: {r: 0.16862746, g: 0.12941177, b: 0.09411765, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1013,14 +1013,14 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: 49a9f87dab4ef37438647581025273ce, type: 3}
     m_FontSize: 34
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 15
+    m_MaxSize: 34
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 1
-    m_VerticalOverflow: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "\u89AA"
 --- !u!1 &639934644
@@ -1092,14 +1092,14 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: 49a9f87dab4ef37438647581025273ce, type: 3}
     m_FontSize: 32
     m_FontStyle: 1
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 14
+    m_MaxSize: 32
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 1
-    m_VerticalOverflow: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "0 \u6587"
 --- !u!1001 &728643843
@@ -1281,14 +1281,14 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: 49a9f87dab4ef37438647581025273ce, type: 3}
     m_FontSize: 32
     m_FontStyle: 1
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 14
+    m_MaxSize: 32
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 1
-    m_VerticalOverflow: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "0 \u6587"
 --- !u!222 &772823285
@@ -1572,11 +1572,11 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: a5cc31e65931c2b41b8c74032adcb1b1, type: 3}
-    m_FontSize: 50
+    m_FontSize: 88
     m_FontStyle: 1
-    m_BestFit: 0
-    m_MinSize: 5
-    m_MaxSize: 50
+    m_BestFit: 1
+    m_MinSize: 40
+    m_MaxSize: 88
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -1601,11 +1601,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1084902298}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
   m_EffectColor: {r: 0.16862746, g: 0.12941177, b: 0.09411765, a: 0.9}
-  m_EffectDistance: {x: 1.5, y: -1.5}
+  m_EffectDistance: {x: 3.5, y: -3.5}
   m_UseGraphicAlpha: 1
 --- !u!4 &1173709255 stripped
 Transform:
@@ -1672,11 +1672,11 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: a5cc31e65931c2b41b8c74032adcb1b1, type: 3}
-    m_FontSize: 50
+    m_FontSize: 88
     m_FontStyle: 1
-    m_BestFit: 0
-    m_MinSize: 5
-    m_MaxSize: 50
+    m_BestFit: 1
+    m_MinSize: 40
+    m_MaxSize: 88
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -1701,11 +1701,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1182828219}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
   m_EffectColor: {r: 0.16862746, g: 0.12941177, b: 0.09411765, a: 0.9}
-  m_EffectDistance: {x: 1.5, y: -1.5}
+  m_EffectDistance: {x: 3.5, y: -3.5}
   m_UseGraphicAlpha: 1
 --- !u!1 &1204393512
 GameObject:
@@ -1805,6 +1805,18 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.8509804
       objectReference: {fileID: 0}
+    - target: {fileID: 200812140943323602, guid: dac0a6390e1478f4a873e0f6213a49d0, type: 3}
+      propertyPath: m_FontData.m_BestFit
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 200812140943323602, guid: dac0a6390e1478f4a873e0f6213a49d0, type: 3}
+      propertyPath: m_FontData.m_MinSize
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 200812140943323602, guid: dac0a6390e1478f4a873e0f6213a49d0, type: 3}
+      propertyPath: m_FontData.m_VerticalOverflow
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1489207785377714373, guid: dac0a6390e1478f4a873e0f6213a49d0, type: 3}
       propertyPath: m_Color.a
       value: 1
@@ -1845,6 +1857,18 @@ PrefabInstance:
       propertyPath: m_FontData.m_Font
       value: 
       objectReference: {fileID: 12800000, guid: a5cc31e65931c2b41b8c74032adcb1b1, type: 3}
+    - target: {fileID: 2946134514716955501, guid: dac0a6390e1478f4a873e0f6213a49d0, type: 3}
+      propertyPath: m_FontData.m_BestFit
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2946134514716955501, guid: dac0a6390e1478f4a873e0f6213a49d0, type: 3}
+      propertyPath: m_FontData.m_MinSize
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 2946134514716955501, guid: dac0a6390e1478f4a873e0f6213a49d0, type: 3}
+      propertyPath: m_FontData.m_VerticalOverflow
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2991153582803572387, guid: dac0a6390e1478f4a873e0f6213a49d0, type: 3}
       propertyPath: m_Color.a
       value: 1
@@ -1904,6 +1928,10 @@ PrefabInstance:
     - target: {fileID: 3275287914707749650, guid: dac0a6390e1478f4a873e0f6213a49d0, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3275287914707749650, guid: dac0a6390e1478f4a873e0f6213a49d0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.000061035156
       objectReference: {fileID: 0}
     - target: {fileID: 4663280256181953769, guid: dac0a6390e1478f4a873e0f6213a49d0, type: 3}
       propertyPath: m_Pivot.x
@@ -2061,13 +2089,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: YakuListPanel
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7566867075388629875, guid: dac0a6390e1478f4a873e0f6213a49d0, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4768916915324157277, guid: dac0a6390e1478f4a873e0f6213a49d0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1247227813}
+    - targetCorrespondingSourceObject: {fileID: 4768916915324157277, guid: dac0a6390e1478f4a873e0f6213a49d0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1247227816}
     - targetCorrespondingSourceObject: {fileID: 7480002198735707420, guid: dac0a6390e1478f4a873e0f6213a49d0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1247227815}
@@ -2145,6 +2177,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
   m_EffectColor: {r: 0.16862746, g: 0.12941177, b: 0.09411765, a: 0.9}
   m_EffectDistance: {x: 2, y: -2}
+  m_UseGraphicAlpha: 1
+--- !u!114 &1247227816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247227810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.16862746, g: 0.12941177, b: 0.09411765, a: 0.9}
+  m_EffectDistance: {x: 1.6666666, y: -1.6666666}
   m_UseGraphicAlpha: 1
 --- !u!1001 &1284214148
 PrefabInstance:
@@ -2328,7 +2375,7 @@ MonoBehaviour:
     m_FontSize: 128
     m_FontStyle: 0
     m_BestFit: 1
-    m_MinSize: 20
+    m_MinSize: 58
     m_MaxSize: 128
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -2519,8 +2566,8 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: a5cc31e65931c2b41b8c74032adcb1b1, type: 3}
     m_FontSize: 40
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
+    m_BestFit: 1
+    m_MinSize: 18
     m_MaxSize: 40
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -2546,11 +2593,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1440561609}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
   m_EffectColor: {r: 0.16862746, g: 0.12941177, b: 0.09411765, a: 0.9}
-  m_EffectDistance: {x: 1.5, y: -1.5}
+  m_EffectDistance: {x: 1.6666666, y: -1.6666666}
   m_UseGraphicAlpha: 1
 --- !u!1001 &1463043153
 PrefabInstance:
@@ -2654,8 +2701,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 250, y: -200}
-  m_SizeDelta: {x: 300, y: 80}
+  m_AnchoredPosition: {x: 300, y: -200}
+  m_SizeDelta: {x: 520, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1535144075
 MonoBehaviour:
@@ -2783,7 +2830,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.8509804, g: 0.7058824, b: 0.3529412, a: 1}
+  m_Color: {r: 0.16862746, g: 0.12941177, b: 0.09411765, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2794,14 +2841,14 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: 49a9f87dab4ef37438647581025273ce, type: 3}
     m_FontSize: 34
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 15
+    m_MaxSize: 34
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 1
-    m_VerticalOverflow: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "\u89AA"
 --- !u!114 &1547683489
@@ -2816,8 +2863,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 0.16862746, g: 0.12941177, b: 0.09411765, a: 0.9}
-  m_EffectDistance: {x: 2, y: -2}
+  m_EffectColor: {r: 0.95686275, g: 0.92156863, b: 0.8392157, a: 0.85}
+  m_EffectDistance: {x: 1.5, y: -1.5}
   m_UseGraphicAlpha: 1
 --- !u!222 &1547683490
 CanvasRenderer:
@@ -3247,8 +3294,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -250, y: -200}
-  m_SizeDelta: {x: 300, y: 80}
+  m_AnchoredPosition: {x: -300, y: -200}
+  m_SizeDelta: {x: 520, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1742997120
 MonoBehaviour:
@@ -3484,14 +3531,14 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: a5cc31e65931c2b41b8c74032adcb1b1, type: 3}
     m_FontSize: 52
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
+    m_BestFit: 1
+    m_MinSize: 23
     m_MaxSize: 52
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 1
-    m_VerticalOverflow: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
     m_LineSpacing: 1.1
   m_Text: "\u544A\u77E5"
 --- !u!222 &1815574699
@@ -3825,14 +3872,14 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: a5cc31e65931c2b41b8c74032adcb1b1, type: 3}
     m_FontSize: 56
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
+    m_BestFit: 1
+    m_MinSize: 25
     m_MaxSize: 56
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 1
-    m_VerticalOverflow: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "\u5F79\u540D  0\u6587"
 --- !u!222 &2028435955
@@ -4348,8 +4395,8 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: a5cc31e65931c2b41b8c74032adcb1b1, type: 3}
     m_FontSize: 80
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 4
+    m_BestFit: 1
+    m_MinSize: 36
     m_MaxSize: 80
     m_Alignment: 0
     m_AlignByGeometry: 0

@@ -10,7 +10,7 @@ using UnityEngine.UI;
 /// 3つのシーンと役一覧プレハブを開いて書き換え、保存する（何度実行しても同じ結果になる）。
 /// 画像は Tools/generate_ui.py で作り直せる。
 /// </summary>
-public static class WafuThemeApplier
+public static partial class WafuThemeApplier
 {
     private static class WafuPalette
     {
@@ -91,6 +91,9 @@ public static class WafuThemeApplier
         string originalScene = SceneManager.GetActiveScene().path;
         _changed = 0;
         Leftovers.Clear();
+        ClearLegibilityCache();
+        // 役一覧プレハブは対局シーンに出るので、対局シーンの背景を使う
+        Backdrop prefabBackdrop = new Backdrop { Color = WafuPalette.Kuro, Busy = true };
 
         try
         {
@@ -100,6 +103,10 @@ public static class WafuThemeApplier
                 int before = _changed;
                 foreach (GameObject root in scene.GetRootGameObjects()) ApplyTo(root, assets);
                 ApplyTitleControllerColors(scene);
+
+                Backdrop backdrop = SceneBackdrop(scene);
+                if (path == "Assets/Scenes/InGameScene.unity") prefabBackdrop = backdrop;
+                foreach (GameObject root in scene.GetRootGameObjects()) FixTexts(root, backdrop, scene.name);
                 foreach (GameObject root in scene.GetRootGameObjects()) CollectLeftovers(root, scene.name);
 
                 EditorSceneManager.MarkSceneDirty(scene);
@@ -112,6 +119,7 @@ public static class WafuThemeApplier
             {
                 int before = _changed;
                 ApplyTo(prefabRoot, assets);
+                FixTexts(prefabRoot, prefabBackdrop, "YakuListPanel.prefab");
                 CollectLeftovers(prefabRoot, "YakuListPanel.prefab");
                 PrefabUtility.SaveAsPrefabAsset(prefabRoot, YakuListPrefabPath);
                 Debug.Log($"和風テーマ: {YakuListPrefabPath} を {_changed - before} か所変更しました。");
